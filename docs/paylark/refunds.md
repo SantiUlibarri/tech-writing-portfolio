@@ -14,22 +14,22 @@ You need:
 Send an empty JSON object. Without an `amount`, Paylark refunds everything that hasn't been refunded yet.
  
 === "curl"
- 
-```bash
+
+    ```bash
     curl -X POST https://api.test.paylark.example/v1/orders/shop-10045/refunds \
       -H "Authorization: Bearer $PAYLARK_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{}'
-```
- 
+    ```
+
 === "PowerShell"
- 
-```powershell
+
+    ```powershell
     Invoke-RestMethod -Method Post `
         -Uri "https://api.test.paylark.example/v1/orders/shop-10045/refunds" `
         -Headers @{ Authorization = "Bearer $env:PAYLARK_API_KEY" } `
         -ContentType "application/json" -Body "{}"
-```
+    ```
  
 Paylark responds with `201 Created` and the refund:
  
@@ -51,8 +51,8 @@ The order's status changes to `refunded`.
 Send the `amount` to refund. You can also add a `reason`, which is an internal note that the customer doesn't see.
  
 === "curl"
- 
-```bash
+
+    ```bash
     curl -X POST https://api.test.paylark.example/v1/orders/shop-10045/refunds \
       -H "Authorization: Bearer $PAYLARK_API_KEY" \
       -H "Content-Type: application/json" \
@@ -60,18 +60,18 @@ Send the `amount` to refund. You can also add a `reason`, which is an internal n
         "amount": 2000,
         "reason": "Customer returned one item"
       }'
-```
- 
+    ```
+
 === "PowerShell"
- 
-```powershell
+
+    ```powershell
     $body = @{ amount = 2000; reason = "Customer returned one item" } | ConvertTo-Json
- 
+
     Invoke-RestMethod -Method Post `
         -Uri "https://api.test.paylark.example/v1/orders/shop-10045/refunds" `
         -Headers @{ Authorization = "Bearer $env:PAYLARK_API_KEY" } `
         -ContentType "application/json" -Body $body
-```
+    ```
  
 !!! info "Amounts are in cents"
     `amount` is an integer in the currency's smallest unit. `2000` refunds €20.00.
